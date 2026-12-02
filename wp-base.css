@@ -1,0 +1,337 @@
+/* ================================================================
+ * Northfield Roasters, WordPress layer.
+ * build.py appends the Shopify theme's shared stylesheet (assets/northfield.css)
+ * and motion.css after this file, so both stores use one design.
+ * ================================================================ */
+:root {
+  /* Same tokens as the Shopify theme's snippets/css-variables.liquid, with its default settings */
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --page-width: 78rem;
+  --page-margin: 32px;
+  --color-background: #f4efe3;
+  --color-foreground: #2b2622;
+  --color-accent: #2b2622;
+  --color-highlight: #d8b27a;
+  --color-highlight-ink: color-mix(in srgb, #d8b27a 45%, #2b2622);
+  --color-panel: color-mix(in srgb, #2b2622 5%, #f4efe3);
+  --color-frame: color-mix(in srgb, #2b2622 12%, #f4efe3);
+  --color-card: #f4efe3;
+  --color-muted: color-mix(in srgb, #2b2622 64%, #f4efe3);
+  --color-line: color-mix(in srgb, #2b2622 55%, #f4efe3);
+  --color-line-soft: color-mix(in srgb, #2b2622 18%, #f4efe3);
+  --rule: 1px solid var(--color-line);
+  --rule-strong: 1px solid var(--color-foreground);
+  --content-width: calc(100% - var(--page-margin) * 2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  --wp--preset--color--base: var(--color-background);
+  --wp--preset--color--contrast: var(--color-foreground);
+  --wp--preset--color--accent-1: var(--color-highlight);
+  --wp--preset--font-family--manrope: var(--font-body);
+  --wp--preset--font-family--fira-code: var(--font-body);
+}
+h1, h2, h3, h4,
+.wp-block-post-title,
+.wc-block-components-product-name {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+}
+img {
+  max-width: 100%;
+}
+p {
+  margin: 0;
+}
+
+/* ---------- Strip the theme's spacing around our blocks ---------- */
+.wp-site-blocks {
+  padding: 0 !important;
+}
+.wp-site-blocks > * {
+  margin-block-start: 0 !important;
+}
+header.wp-block-template-part,
+footer.wp-block-template-part {
+  margin: 0 !important;
+}
+.nf-wide main,
+.nf-wide main > .wp-block-group,
+.nf-wide .wp-block-post-content {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+.nf-wide .wp-block-post-content > * {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-block: 0 !important;
+}
+.nf-block {
+  margin: 0 !important;
+}
+.page-head {
+  padding: clamp(40px, 6vw, 80px) var(--page-margin) !important;
+  border-bottom: var(--rule);
+}
+.page-head h1 {
+  font-size: clamp(34px, 4.6vw, 60px) !important;
+  margin: 0 0 18px !important;
+}
+.page-head p {
+  max-width: 62ch;
+  color: var(--color-muted);
+}
+.page-head .eyebrow {
+  margin-bottom: 14px !important;
+}
+
+/* ---------- HTML5 banner strip ---------- */
+.ad-strip {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: clamp(32px, 4vw, 56px) var(--page-margin);
+  border-bottom: var(--rule);
+  text-align: center;
+}
+.ad-strip iframe {
+  border: var(--rule);
+  max-width: 100%;
+}
+.ad-strip__narrow {
+  display: none;
+}
+.ad-strip__caption {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+@media (max-width: 760px) {
+  .ad-strip__wide {
+    display: none;
+  }
+  .ad-strip__narrow {
+    display: block;
+  }
+}
+
+/* ---------- Header / footer blocks inside template parts ---------- */
+header.wp-block-template-part {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.admin-bar header.wp-block-template-part {
+  top: 32px;
+}
+@media (max-width: 782px) {
+  .admin-bar header.wp-block-template-part {
+    top: 46px;
+  }
+}
+@media (max-width: 600px) {
+  .admin-bar header.wp-block-template-part {
+    top: 0;
+  }
+}
+.site-header__nav a {
+  color: inherit;
+}
+
+/* ---------- WooCommerce: buttons, shop grid, product page, cart ---------- */
+.wp-element-button,
+.wp-block-button__link,
+.single_add_to_cart_button,
+.wc-block-components-button:not(.is-link),
+.wc-block-mini-cart__footer-checkout,
+.added_to_cart {
+  background: var(--color-foreground) !important;
+  color: var(--color-background) !important;
+  border: var(--rule-strong) !important;
+  border-radius: 0 !important;
+  font: 500 12px/1 var(--font-body) !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  padding: 16px 24px !important;
+  text-decoration: none !important;
+}
+.woocommerce main,
+.post-type-archive-product main,
+.tax-product_cat main,
+.woocommerce-cart main,
+.woocommerce-checkout main {
+  padding-inline: var(--page-margin) !important;
+  padding-block: 40px !important;
+}
+.wc-block-product-template,
+ul.products {
+  gap: 0 !important;
+}
+.wc-block-product,
+.wc-block-product-template > li {
+  background: var(--color-background);
+  box-shadow: 1px 0 0 var(--color-line), 0 1px 0 var(--color-line);
+  padding-bottom: 20px !important;
+  text-align: left !important;
+}
+.wc-block-product > *:not(.wc-block-components-product-image),
+.wc-block-product-template > li > *:not(.wc-block-components-product-image) {
+  padding-left: 20px;
+  padding-right: 20px;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+.wc-block-product .wp-block-post-title a,
+.wc-block-product-template .wp-block-post-title a {
+  text-decoration: none;
+  color: var(--color-foreground);
+}
+.wc-block-components-product-image img {
+  border-radius: 0 !important;
+}
+/* Only the product's own title is big; titles inside product cards stay small. */
+.single-product .wp-block-post-title:not(.wc-block-product .wp-block-post-title):not(.wc-block-product-template .wp-block-post-title) {
+  font-size: clamp(30px, 3.4vw, 46px) !important;
+}
+.single-product .wp-block-woocommerce-product-image-gallery img,
+.single-product .woocommerce-product-gallery img {
+  border-radius: 0;
+}
+.single-product .woocommerce-product-gallery {
+  border: var(--rule);
+}
+.single-product .flex-control-thumbs {
+  display: flex;
+  gap: 0;
+  border-top: var(--rule);
+}
+.single-product .flex-control-thumbs li {
+  border-right: var(--rule);
+}
+.specs {
+  margin: 18px 0;
+  padding: 18px 0;
+  border-block: var(--rule);
+  display: grid;
+  gap: 16px;
+}
+.quantity input.qty {
+  border: var(--rule-strong);
+  border-radius: 0;
+  padding: 12px;
+  background: transparent;
+}
+
+.single-product .notes-board__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+
+/* ---------- Related products: full-width ruled row of cards, like the Shopify shelf ---------- */
+.single-product .wp-block-woocommerce-related-products,
+.single-product .wp-block-woocommerce-product-collection {
+  width: min(100vw, 1440px);
+  max-width: none !important;
+  margin-left: calc(50% - min(50vw, 720px)) !important;
+  margin-right: 0 !important;
+  margin-block: 0 !important;
+  padding: 0 !important;
+  border-top: var(--rule);
+}
+.single-product .wp-block-woocommerce-related-products h2,
+.single-product .wp-block-woocommerce-product-collection > h2,
+.single-product .wp-block-woocommerce-product-collection .wp-block-heading {
+  font-size: clamp(26px, 3vw, 40px) !important;
+  margin: 0 !important;
+  padding: clamp(32px, 4vw, 56px) var(--page-margin) !important;
+  border-bottom: var(--rule);
+  text-align: left !important;
+}
+.wc-block-product-template,
+.wp-block-woocommerce-product-template {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+.wc-block-product-template > li,
+.wc-block-product {
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+.wc-block-product .wc-block-components-product-image,
+.wc-block-product-template > li .wc-block-components-product-image {
+  margin: 0 0 16px !important;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.wc-block-product .wc-block-components-product-image img,
+.wc-block-product-template > li .wc-block-components-product-image img {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wc-block-product:hover .wc-block-components-product-image img,
+.wc-block-product-template > li:hover .wc-block-components-product-image img {
+  transform: scale(1.06);
+}
+.wc-block-product .wp-block-post-title,
+.wc-block-product-template .wp-block-post-title {
+  font: 400 18px/1.15 var(--font-display) !important;
+  text-transform: uppercase;
+  margin: 0 20px 6px !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+}
+.wc-block-product .wc-block-components-product-price,
+.wc-block-product-template .wc-block-components-product-price {
+  font: 400 17px/1 var(--font-display) !important;
+  text-align: left !important;
+  margin: 4px 20px 14px !important;
+}
+.wc-block-product .wp-block-button__link,
+.wc-block-product .wc-block-components-product-button__button,
+.wc-block-product-template .wp-block-button__link,
+.wc-block-product-template .wc-block-components-product-button__button {
+  font-size: 11px !important;
+  padding: 12px 16px !important;
+  min-height: 0 !important;
+  width: auto !important;
+}
+.wc-block-components-product-button {
+  align-items: flex-start !important;
+  margin-inline: 20px !important;
+}
+
+/* WooCommerce templates (single-product, shop, category): main area runs edge to edge like Shopify */
+.nf-main {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+.nf-main > *,
+.nf-main > .wp-block-northfield-product-page,
+.nf-main > .nf-block {
+  max-width: none !important;
+  margin: 0 !important;
+}
+.nf-wide .wp-site-blocks > main,
+.nf-wide main.wp-block-group {
+  margin-block-start: 0 !important;
+  padding: 0 !important;
+}
+.pdp__form {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}

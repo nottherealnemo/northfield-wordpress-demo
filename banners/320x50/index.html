@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="ad.size" content="width=320,height=50">
+<title>Northfield Roasters 320x50</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@500;600&display=swap">
+<script>var clickTag = "https://northfield-roasters.example/shop/";</script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 320px; height: 50px; overflow: hidden; background: #1f3d2b; }
+#ad { position: relative; width: 320px; height: 50px; overflow: hidden; background: #1f3d2b; color: #f3f1ea; font-family: Inter, Arial, sans-serif; cursor: pointer; }
+#ad::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(0,0,0,.35); pointer-events: none; }
+.el { position: absolute; }
+.art svg, .bean svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#glow { border-radius: 50%; background: radial-gradient(circle, #3b6a50 0%, #2c5640 55%, rgba(44,86,64,0) 70%); }
+#logo { font-weight: 600; letter-spacing: .32em; color: #cfd9d1; }
+.copy { font-family: 'Familjen Grotesk', Arial, sans-serif; font-weight: 700; line-height: 1.02; letter-spacing: -0.01em; }
+#notes { display: flex; flex-wrap: wrap; gap: 4px; }
+#notes span { background: rgba(243,241,234,.14); padding: .25em .7em; border-radius: 999px; white-space: nowrap; }
+#price { font-family: 'Familjen Grotesk', Arial, sans-serif; font-weight: 700; color: #f2c14e; }
+#price small { font-family: Inter, Arial, sans-serif; font-weight: 500; font-size: .7em; color: #cfd9d1; }
+#cta { display: flex; align-items: center; gap: 6px; background: #f2c14e; color: #1c1b19; font-weight: 600; border-radius: 999px; white-space: nowrap; }
+.steam { stroke-dasharray: 40; }
+#h1 { left:12px; top:8px; width:190px; font-size:15px; }
+#h2 { left:12px; top:26px; width:190px; font-size:15px; color:#f2c14e; }
+#name { left:12px; top:8px; width:190px; font-size:16px; }
+#notes { left:12px; top:29px; width:190px; font-size:10px; }
+#bag { left:204px; top:5px; width:30px; height:42px; }
+#cta { left:246px; top:11px; height:28px; padding:0 12px; font-size:12px; }
+@media (prefers-reduced-motion: reduce) { .steam { stroke-dasharray: none; } }
+</style>
+</head><body>
+<div id="ad" role="link" aria-label="Northfield Roasters: new harvest Huila Natural, shop now" onclick="window.open(window.clickTag, '_blank')">
+<div id="bag" class="el art"><svg viewBox="0 0 100 140" aria-hidden="true">
+  <path d="M8 10 L92 10 L95 124 Q96 136 84 136 L16 136 Q4 136 5 124 Z" fill="#c8553d"/>
+  <path d="M8 10 L92 10 L92 22 L8 22 Z" fill="#a8432f"/>
+  <path d="M8 10 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3 l2.5 -3 l2.5 3" fill="#a8432f"/>
+  <path d="M14 26 C 20 60 18 100 22 130" stroke="#fff" stroke-width="6" opacity=".08" fill="none"/>
+  <circle cx="78" cy="34" r="5" fill="#8e3626"/><circle cx="78" cy="34" r="2" fill="#6d2a1d"/>
+  <rect x="20" y="48" width="60" height="58" rx="3" fill="#faf9f5"/>
+  <text x="27" y="58" font-family="Inter, Arial, sans-serif" font-size="5" font-weight="600" letter-spacing="1.4" fill="#7a3324">NORTHFIELD</text>
+  <text x="26" y="74" font-family="'Familjen Grotesk', Arial, sans-serif" font-size="12" font-weight="700" fill="#1c1b19">Huila</text>
+  <text x="26" y="86" font-family="'Familjen Grotesk', Arial, sans-serif" font-size="12" font-weight="700" fill="#1c1b19">Natural</text>
+  <circle cx="29" cy="98" r="2.4" fill="#1c1b19"/><circle cx="36" cy="98" r="2.4" fill="#1c1b19"/><circle cx="43" cy="98" r="2.4" fill="#d7d4cd"/>
+</svg></div>
+<div id="h1" class="el copy">Roasted on Tuesday.</div>
+<div id="h2" class="el copy">In your cup by Friday.</div>
+<div id="name" class="el copy">Huila Natural</div>
+<div id="notes" class="el"><span>strawberry</span> <span>cacao</span> <span>panela</span></div>
+<div id="cta" class="el">Shop <b>→</b></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  /* Show the end frame without motion. */
+  document.querySelectorAll("#h1, #h2").forEach(function (e) { e.style.opacity = 0; });
+} else {
+
+gsap.config({ nullTargetWarn: false });
+var W = 320, H = 50;
+var tl = gsap.timeline({ repeat: 1, repeatDelay: 1.5, defaults: { ease: "power3.out" } });
+tl.addLabel("intro", 0)
+  .from("#glow", { scale: 0.4, opacity: 0, duration: 1.2 }, 0)
+  .from("#logo", { opacity: 0, y: -8, duration: 0.5 }, 0.1)
+  .from(".bean", { y: -H - 40, rotation: function (i) { return (i % 2 ? -1 : 1) * 200; }, duration: 1, ease: "bounce.out", stagger: 0.09 }, 0.2)
+  .from("#h1", { x: -24, opacity: 0, duration: 0.6 }, 0.45)
+  .from("#h2", { x: -24, opacity: 0, duration: 0.6 }, 0.85)
+  .addLabel("bag", 2.6)
+  .to(["#h1", "#h2"], { opacity: 0, y: -10, duration: 0.35, ease: "power2.in" }, "bag")
+  .from("#bag", { y: -H, duration: 0.9, ease: "back.out(1.3)" }, "bag")
+  .from("#bag", { scaleY: 0.86, scaleX: 1.08, transformOrigin: "50% 100%", duration: 0.35, ease: "power2.out" }, "bag+=0.75")
+  .from("#cup", { x: W * 0.25, opacity: 0, duration: 0.7 }, "bag+=0.35")
+  .fromTo(".steam", { strokeDashoffset: 40, opacity: 0 }, { strokeDashoffset: 0, opacity: 0.9, duration: 0.9, stagger: 0.15, ease: "sine.out" }, "bag+=0.9")
+  .from("#badge", { scale: 0, rotation: -120, transformOrigin: "50% 50%", duration: 0.6, ease: "back.out(2)" }, "bag+=1.2")
+  .addLabel("product", 5.2)
+  .from("#name", { y: 14, opacity: 0, duration: 0.6 }, "product")
+  .from("#notes span", { y: 8, opacity: 0, duration: 0.4, stagger: 0.12 }, "product+=0.3")
+  .from("#price", { opacity: 0, x: -10, duration: 0.4 }, "product+=0.8")
+  .addLabel("end", 7.4)
+  .from("#cta", { scale: 0.5, opacity: 0, transformOrigin: "50% 50%", duration: 0.6, ease: "back.out(2)" }, "end")
+  .to("#cta", { scale: 1.07, duration: 0.22, yoyo: true, repeat: 3, ease: "sine.inOut", transformOrigin: "50% 50%" }, "end+=0.9")
+  .to({}, { duration: 0.6 });
+window.tl = tl;
+
+}
+</script>
+</body></html>

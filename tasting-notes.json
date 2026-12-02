@@ -1,0 +1,20 @@
+{
+  "strawberry": { "name": "Strawberry", "tagline": "Sun-ripened sweetness", "line": "Bright red fruit from a slow, natural dry.", "photo": "a pile of fresh ripe red strawberries, some halved showing the juicy inside" },
+  "cacao": { "name": "Cacao", "tagline": "Dark and gentle", "line": "The roasted depth under every sip.", "photo": "raw cacao nibs and a few whole cacao beans, rich brown" },
+  "panela": { "name": "Panela", "tagline": "Cane sugar, simply", "line": "Unrefined sweetness, like Colombian panela.", "photo": "rough golden-brown blocks and crumbs of panela, unrefined cane sugar" },
+  "jasmine": { "name": "Jasmine", "tagline": "A garden in the cup", "line": "Floral and delicate, the mark of a washed Ethiopian.", "photo": "many small white jasmine flowers with a few green leaves" },
+  "bergamot": { "name": "Bergamot", "tagline": "Bright citrus peel", "line": "The lift you'd find in a good Earl Grey.", "photo": "whole and halved green-yellow bergamot citrus fruits with glossy peel" },
+  "peach": { "name": "Peach", "tagline": "Soft stone fruit", "line": "Juicy and round as the cup cools.", "photo": "ripe peaches, some sliced, with soft fuzzy skin in warm orange and red" },
+  "red-apple": { "name": "Red apple", "tagline": "Crisp and sweet", "line": "Clean acidity from honey processing.", "photo": "shiny red apples, some sliced showing crisp white flesh" },
+  "caramel": { "name": "Caramel", "tagline": "Golden and smooth", "line": "Sugars browned slowly in the roast.", "photo": "glossy pieces of golden caramel candy and a drip of caramel sauce" },
+  "almond": { "name": "Almond", "tagline": "Toasted and nutty", "line": "A soft, rounded finish.", "photo": "a heap of whole brown almonds in their skins" },
+  "dark-chocolate": { "name": "Dark chocolate", "tagline": "Bittersweet depth", "line": "Heavy body from a full roast.", "photo": "broken shards of very dark chocolate with a few cocoa beans" },
+  "cedar": { "name": "Cedar", "tagline": "From the forest floor", "line": "The earthy note of wet-hulled Sumatra.", "photo": "cedar wood shavings, curls and pieces of reddish bark" },
+  "molasses": { "name": "Molasses", "tagline": "Thick and syrupy", "line": "Low acidity, with a long sweet finish.", "photo": "glossy dark molasses slowly pouring and pooling, deep amber highlights" },
+  "milk-chocolate": { "name": "Milk chocolate", "tagline": "Comfort in a cup", "line": "The base of every flat white we pour.", "photo": "squares of creamy milk chocolate, some broken" },
+  "hazelnut": { "name": "Hazelnut", "tagline": "Warm and toasty", "line": "Rounds out the espresso with milk.", "photo": "a heap of whole hazelnuts, some cracked" },
+  "cherry": { "name": "Cherry", "tagline": "A little brightness", "line": "Fruit from the natural Brazilian in the blend.", "photo": "fresh dark red cherries with stems, glossy" },
+  "brown-sugar": { "name": "Brown sugar", "tagline": "Soft and sweet", "line": "Mellow sweetness, with no caffeine.", "photo": "soft dark brown sugar with sparkling crystals" },
+  "orange": { "name": "Orange", "tagline": "A twist of zest", "line": "Gentle citrus on the finish.", "photo": "orange slices and curls of bright orange zest" },
+  "cocoa": { "name": "Cocoa", "tagline": "Smooth and round", "line": "Like hot chocolate on a slow evening.", "photo": "fine cocoa powder in soft mounds with a few cocoa beans" }
+}

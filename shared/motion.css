@@ -1,0 +1,227 @@
+/** ---------------------------------------------------------------
+ * Northfield motion layer: loader, page transitions, cursor,
+ * back-to-top, marquee and stamp. Driven by assets/motion.js.
+ * Everything here is skipped under prefers-reduced-motion.
+ * ------------------------------------------------------------- */
+
+/* ---------- Intro loader (first page of a visit) ---------- */
+.nf-loader {
+  display: none;
+}
+html.nf-intro .nf-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--color-accent);
+  color: #f3f1ea;
+  animation: nf-loader-out 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.5s forwards;
+}
+.nf-loader__inner {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.nf-loader svg {
+  width: 64px;
+  height: 64px;
+}
+.nf-loader .bean-body {
+  fill: none;
+  stroke: var(--color-highlight);
+  stroke-width: 2;
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: nf-draw 0.9s ease-out 0.1s forwards;
+}
+.nf-loader .bean-line {
+  fill: none;
+  stroke: var(--color-highlight);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: nf-draw 0.5s ease-out 0.7s forwards;
+}
+.nf-loader__word {
+  font: 700 22px/1 var(--font-display);
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: nf-rise 0.6s ease-out 0.6s forwards;
+}
+@keyframes nf-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes nf-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nf-loader-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+
+/* ---------- Page transition curtain (circle reveal) ---------- */
+.nf-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background: var(--color-accent);
+  clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+}
+html.nf-leaving .nf-curtain {
+  transition: clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+  clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+}
+html.nf-arriving .nf-curtain {
+  clip-path: circle(150% at 50% 50%);
+}
+/* Failsafe: if motion.js never runs, the curtain still opens on its own. */
+html.nf-arriving .nf-curtain {
+  animation: nf-curtain-open 0.6s cubic-bezier(0.76, 0, 0.24, 1) 1.2s forwards;
+}
+@keyframes nf-curtain-open {
+  to {
+    clip-path: circle(0% at 50% 50%);
+  }
+}
+html.nf-arriving.nf-arrived .nf-curtain {
+  animation: none;
+  transition: clip-path 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+  clip-path: circle(0% at 50% 50%);
+}
+
+/* ---------- Custom cursor (fine pointers only) ---------- */
+.nf-cursor {
+  display: none;
+}
+@media (pointer: fine) {
+  html.nf-has-cursor .nf-cursor {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 998;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: #fff;
+    font: 600 12px/1 var(--font-body);
+    pointer-events: none;
+    transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, background 0.25s ease;
+  }
+  html.nf-has-cursor .nf-cursor span {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  html.nf-has-cursor .nf-cursor.is-view {
+    width: 76px;
+    height: 76px;
+    margin: -38px 0 0 -38px;
+    background: var(--color-accent);
+    color: #fff;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  }
+  html.nf-has-cursor .nf-cursor.is-view span {
+    opacity: 1;
+  }
+  html.nf-has-cursor .nf-cursor.is-link {
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    background: color-mix(in srgb, var(--color-accent) 25%, transparent);
+  }
+  /* The custom cursor replaces the OS one everywhere, text fields included. */
+  html.nf-has-cursor,
+  html.nf-has-cursor * {
+    cursor: none !important;
+  }
+  /* Light outline, so the dark dot stays visible on dark sections */
+  html.nf-has-cursor .nf-cursor:not(.is-view) {
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* ---------- Back to top with scroll progress ring ---------- */
+.nf-top {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-card);
+  color: var(--color-foreground);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.nf-top.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.nf-top svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.nf-top circle {
+  fill: none;
+  stroke-width: 3;
+}
+.nf-top .ring-bg {
+  stroke: var(--color-line);
+}
+.nf-top .ring {
+  stroke: var(--color-accent);
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+}
+.nf-top b {
+  font: 600 18px/1 var(--font-body);
+}
+
+/* ---------- Hero headline word reveal ---------- */
+.nf-split .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.nf-split .w > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.nf-intro .nf-loader,
+  .nf-curtain,
+  .nf-cursor {
+    display: none !important;
+  }
+  .nf-stamp svg {
+    animation: none;
+  }
+}

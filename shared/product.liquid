@@ -1,0 +1,246 @@
+{% comment %}
+  Product page: photo panel on the left, and on the right a stack of ruled rows built from
+  blocks the merchant can add, remove and reorder in the theme editor.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
+{% endcomment %}
+
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign mf = product.metafields.custom
+  assign bag = mf.bag_color.value | default: settings.accent_color | color_to_hex
+%}
+
+<div class="pdp full-width" style="--bag: {{ bag }}">
+  <div class="pdp__media" data-gallery tabindex="0" aria-label="Product photos, use the arrow keys to browse">
+    {% for image in product.images %}
+      <div class="pdp__slide{% if forloop.first %} is-active{% endif %}">
+        {{ image | image_url: width: 1400 | image_tag: sizes: '(min-width: 750px) 50vw, 100vw', widths: '600, 900, 1200, 1400', loading: 'eager', alt: image.alt }}      </div>
+    {% else %}
+      <div class="pdp__slide is-active pdp__slide--empty"></div>
+    {% endfor %}
+    {% if product.images.size > 1 %}
+      <div class="pdp__gallery-ui">
+        <span class="pdp__count" aria-live="polite"><b data-current>1</b> / {{ product.images.size }}</span>
+        <div class="pdp__dots">
+          {% for image in product.images %}
+            <button type="button" data-goto="{{ forloop.index0 }}" aria-label="Photo {{ forloop.index }}" {% if forloop.first %}aria-current="true"{% endif %}></button>
+          {% endfor %}
+        </div>
+        <div class="pdp__arrows">
+          <button type="button" data-prev aria-label="Previous photo">‹</button>
+          <button type="button" data-next aria-label="Next photo">›</button>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="pdp__info">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when '@app' %}
+          <div class="pdp__row">{% render block %}</div>
+
+        {% when 'title' %}
+          <div class="pdp__row pdp__title" {{ block.shopify_attributes }}>
+            <div>
+              {% if mf.origin.value != blank %}<p class="eyebrow">{{ mf.origin.value }}</p>{% endif %}
+              <h1>{{ product.title }}</h1>
+            </div>
+            <p class="pdp__price">
+              {{ current_variant.price | money }}
+              {% if current_variant.compare_at_price > current_variant.price %}
+                <s>{{ current_variant.compare_at_price | money }}</s>
+              {% endif %}
+            </p>
+          </div>
+
+        {% when 'coffee_details' %}
+          {% if mf.tasting_notes.value != blank %}
+            <div class="pdp__row pdp__notes" {{ block.shopify_attributes }}>
+              <ul class="notes">
+                {% assign notes = mf.tasting_notes.value | split: ',' %}
+                {% for note in notes %}<li>{{ note | strip }}</li>{% endfor %}
+              </ul>
+              {% render 'roast-meter', level: mf.roast_level.value %}
+            </div>
+          {% endif %}
+
+        {% when 'description' %}
+          <div class="pdp__row" {{ block.shopify_attributes }}>
+            <h2 class="pdp__label">{{ block.settings.heading }}</h2>
+            <div class="pdp__text">{{ product.description }}</div>
+          </div>
+
+        {% when 'buy_buttons' %}
+          <div class="pdp__row pdp__buy" {{ block.shopify_attributes }}>
+            {% form 'product', product %}
+              {% if product.has_only_default_variant %}
+                <input type="hidden" name="id" value="{{ current_variant.id }}">
+              {% else %}
+                <div class="pdp__variants">
+                  {% for variant in product.variants %}
+                    <label>
+                      <input type="radio" name="id" value="{{ variant.id }}" {% if variant == current_variant %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                      {{ variant.title }}
+                    </label>
+                  {% endfor %}
+                </div>
+              {% endif %}
+              <div class="pdp__actions">
+                <div class="qty" data-qty>
+                  <button type="button" data-step="-1" aria-label="One less">−</button>
+                  <label class="visually-hidden" for="qty-{{ section.id }}">Quantity</label>
+                  <input id="qty-{{ section.id }}" type="number" name="quantity" min="1" value="1" inputmode="numeric">
+                  <button type="button" data-step="1" aria-label="One more">+</button>
+                </div>
+                {% if current_variant.available %}
+                  {% render 'burst-button', label: 'Add to bag', color: bag %}
+                {% else %}
+                  {% render 'burst-button', label: 'Sold out', color: '#dddddd', disabled: true %}
+                {% endif %}
+                {% if block.settings.secondary_label != blank %}
+                  <a class="button" href="{{ block.settings.secondary_link | default: '/pages/subscriptions' }}">{{ block.settings.secondary_label }}</a>
+                {% endif %}
+              </div>
+              {% if block.settings.show_dynamic_checkout %}
+                {{ form | payment_button }}
+              {% endif %}
+            {% endform %}
+          </div>
+
+        {% when 'accordion' %}
+          <div class="pdp__row" {{ block.shopify_attributes }}>
+            <h2 class="pdp__label">{{ block.settings.heading }}</h2>
+            <div class="pdp__text">
+              {% if block.settings.source == 'origin' and mf.origin.value != blank %}
+                <dl class="spec-list">
+                  <div><dt>Origin</dt><dd>{{ mf.origin.value }}</dd></div>
+                  <div><dt>Process</dt><dd>{{ mf.process.value }}</dd></div>
+                  <div><dt>Altitude</dt><dd>{{ mf.altitude.value }}</dd></div>
+                  <div><dt>Roast</dt><dd>{% render 'roast-meter', level: mf.roast_level.value %}</dd></div>
+                </dl>
+              {% endif %}
+              {{ block.settings.content }}
+            </div>
+          </div>
+
+        {% when 'text' %}
+          <div class="pdp__row pdp__small" {{ block.shopify_attributes }}>
+            <span>{{ block.settings.left }}</span>
+            <span>{{ block.settings.right }}</span>
+          </div>
+      {% endcase %}
+    {% endfor %}
+  </div>
+</div>
+
+{% javascript %}
+  (() => {
+    const show = (gallery, to) => {
+      const slides = [...gallery.querySelectorAll('.pdp__slide')];
+      if (slides.length < 2) return;
+      const i = slides.findIndex((s) => s.classList.contains('is-active'));
+      const next = (i + to + slides.length) % slides.length;
+      slides[i].classList.remove('is-active');
+      slides[next].classList.add('is-active');
+      const cur = gallery.querySelector('[data-current]');
+      if (cur) cur.textContent = next + 1;
+      gallery.querySelectorAll('[data-goto]').forEach((d, k) => d.toggleAttribute('aria-current', k === next));
+    };
+    const showAt = (gallery, index) => {
+      const slides = [...gallery.querySelectorAll('.pdp__slide')];
+      const i = slides.findIndex((s) => s.classList.contains('is-active'));
+      show(gallery, index - i);
+    };
+    document.addEventListener('click', (e) => {
+      const step = e.target.closest('[data-qty] [data-step]');
+      if (step) {
+        const input = step.parentElement.querySelector('input');
+        input.value = Math.max(1, (parseInt(input.value, 10) || 1) + Number(step.dataset.step));
+        return;
+      }
+      const g = e.target.closest('[data-gallery]');
+      if (!g) return;
+      if (e.target.closest('[data-next]')) show(g, 1);
+      else if (e.target.closest('[data-prev]')) show(g, -1);
+      else if (e.target.closest('[data-goto]')) showAt(g, Number(e.target.closest('[data-goto]').dataset.goto));
+    });
+    document.addEventListener('keydown', (e) => {
+      const g = e.target.closest && e.target.closest('[data-gallery]');
+      if (!g) return;
+      if (e.key === 'ArrowRight') show(g, 1);
+      if (e.key === 'ArrowLeft') show(g, -1);
+    });
+    // Swipe on touch screens
+    let x0 = null;
+    document.addEventListener('pointerdown', (e) => { if (e.target.closest('[data-gallery]')) x0 = e.clientX; });
+    document.addEventListener('pointerup', (e) => {
+      const g = e.target.closest('[data-gallery]');
+      if (g && x0 !== null && Math.abs(e.clientX - x0) > 40) show(g, e.clientX < x0 ? 1 : -1);
+      x0 = null;
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Product",
+  "tag": "section",
+  "blocks": [
+    { "type": "@app" },
+    { "type": "title", "name": "Title and price", "limit": 1 },
+    {
+      "type": "coffee_details",
+      "name": "Tasting notes and roast",
+      "limit": 1,
+      "settings": [{ "type": "paragraph", "content": "Reads custom.tasting_notes and custom.roast_level from the product's metafields." }]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "Description" }]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "Quantity and buttons",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "secondary_label", "label": "Second button label", "default": "Subscribe & save 10%" },
+        { "type": "url", "id": "secondary_link", "label": "Second button link" },
+        { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": false }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Info row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "How to brew" },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Also show",
+          "options": [
+            { "value": "none", "label": "Only the text below" },
+            { "value": "origin", "label": "Origin details from metafields" }
+          ],
+          "default": "none"
+        },
+        { "type": "richtext", "id": "content", "label": "Text", "default": "<p>Use 15 g of coffee for 250 ml of water just off the boil.</p>" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Small print row",
+      "settings": [
+        { "type": "text", "id": "left", "label": "Left text", "default": "Free shipping over $40" },
+        { "type": "text", "id": "right", "label": "Right text", "default": "Ships the week it's roasted" }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
